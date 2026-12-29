@@ -1,4 +1,42 @@
 <!-- wp:html -->
+<style id="skm-simple-css">
+html.skm-simple,html.skm-simple *,html.skm-simple *::before,html.skm-simple *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.skm-simple .skm-waves,html.skm-simple .skm-progress{display:none!important}
+html.skm-simple .wp-block-kubio-hero__outer{background-image:radial-gradient(63% 100% at 14% 48%,rgba(19,38,57,.95),rgba(19,38,57,.42) 50%,rgba(19,38,57,0)),radial-gradient(54% 100% at 84% 34%,rgba(44,22,10,.95),rgba(44,22,10,.42) 50%,rgba(44,22,10,0))!important;background-size:auto!important;background-position:0 0!important}
+html.skm-simple .skm-blue{background-image:none!important}
+html.skm-simple :is(.skm-blue::before,.skm-blue::after){display:none}
+html.skm-simple .skm-blue::before,html.skm-simple .skm-blue::after{display:none!important}
+html.skm-simple :is(#skm-grid,body.home) .wp-block-column:is(:hover,:focus-within),html.skm-simple #skm-grid .wp-block-column img{transform:none!important}
+html.skm-simple .skm-ride{left:50%;transform:translateX(-50%)}
+button.skm-simp.skm-simp.skm-simp{appearance:none;box-sizing:border-box;cursor:pointer;width:42px!important;height:42px!important;min-width:0;padding:0!important;margin:0;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;color:#f4f1ea!important;flex:none}
+button.skm-simp.skm-simp.skm-simp:hover{background:rgba(255,255,255,.15)!important}
+button.skm-simp.skm-simp.skm-simp:focus-visible{outline:2px solid #f4f1ea;outline-offset:2px}
+.skm-simp svg,.skm-simpf svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none}
+.skm-simp .st,.skm-simpf .st,html.skm-simple .skm-simp .wv,html.skm-simple .skm-simpf .wv{display:none}
+html.skm-simple .skm-simp .st,html.skm-simple .skm-simpf .st{display:inline}
+@media(min-width:1024px){.skm-simp{order:8}}
+button.skm-simpf.skm-simpf.skm-simpf{display:none;align-items:center;gap:8px;margin:16px auto 4px;padding:9px 18px!important;border:1px solid #9aa0a8!important;border-radius:999px!important;background:transparent!important;color:#32373c!important;font:600 15px Plus Jakarta Sans,Arial,sans-serif!important;cursor:pointer;box-shadow:none!important}
+html.skm-dark button.skm-simpf.skm-simpf.skm-simpf{color:#f4f1ea!important;border-color:#59606a!important}
+button.skm-simpf.skm-simpf.skm-simpf:focus-visible{outline:3px solid #2f80d8;outline-offset:3px}
+@media(max-width:767px){button.skm-simp.skm-simp.skm-simp{display:none}button.skm-simpf.skm-simpf.skm-simpf{display:flex}}
+@media print{.skm-simp,.skm-simpf{display:none!important}}
+</style>
+<script id="skm-simple-js">(function(){var d=document,r=d.documentElement,k='skm-simple',mm=window.matchMedia.bind(window);
+function on(){return r.classList.contains('skm-simple')}
+try{if(localStorage.getItem(k)==='on')r.classList.add('skm-simple')}catch(e){}
+window.skmMotion=mm;
+window.matchMedia=function(q){var m=mm(q);if(String(q).indexOf('prefers-reduced-motion')===-1)return m;if(String(q).indexOf('reduce')===-1)return m;return {get matches(){return on()||m.matches},media:m.media,onchange:null,addEventListener:m.addEventListener.bind(m),removeEventListener:m.removeEventListener.bind(m),addListener:function(f){m.addEventListener('change',f)},removeListener:function(f){m.removeEventListener('change',f)}}};
+function skip(e){if(!on())return;if(e.viewTransition)e.viewTransition.skipTransition()}
+addEventListener('pagereveal',skip);addEventListener('pageswap',skip);
+var B=[];function label(){var s=on();B.forEach(function(b){b.setAttribute('aria-pressed',s?'true':'false');b.title=s?'Turn animations back on':'Simple mode: turn animations off';var t=b.querySelector('span');if(t)t.textContent=s?'Simple mode: on':'Simple mode: off'})}
+function flip(){var s=r.classList.toggle('skm-simple');try{localStorage.setItem(k,s?'on':'off')}catch(e){}label();d.dispatchEvent(new Event('skm-simple'))}
+function make(c,h){var b=d.createElement('button');b.type='button';b.className=c;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="wv" d="M2 8C5 4 9 4 12 8S19 12 22 8M2 16C5 12 9 12 12 16S19 20 22 16"/><path class="st" d="M3 8H21M3 16H21"/></svg>'+h;b.addEventListener('click',flip);B.push(b);return b}
+function init(){if(d.querySelector('.skm-simp'))return;var m=d.querySelector('.wp-block-kubio-menu-offscreen__container');if(m){var b=make('skm-simp','');b.setAttribute('aria-label','Simple mode');m.parentElement.insertBefore(b,m.parentElement.querySelector('.skm-toggle')||m)}
+var f=d.querySelector('.wp-block-kubio-copyright__outer');if(f)f.appendChild(make('skm-simpf','<span></span>'));label()}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();</script>
+<!-- /wp:html -->
+
+<!-- wp:html -->
 <style id="skm-dark-mode">html body{background-color:#f4f5f6}
 html:not(.skm-dark) :is(.wp-block-kubio-section__outer[id=footer],.wp-block-kubio-footer .wp-block-kubio-section__outer){background-color:#eaecef!important}
 html.skm-dark{color-scheme:dark}
@@ -171,7 +209,7 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else ini
 html.skm-wv .wp-block-kubio-hero__outer{background-image:radial-gradient(63% 100% at 14% 48%,rgba(19,38,57,.95),rgba(19,38,57,.42) 50%,rgba(19,38,57,0)),radial-gradient(54% 100% at 84% 34%,rgba(44,22,10,.95),rgba(44,22,10,.42) 50%,rgba(44,22,10,0))!important;background-size:auto!important;background-position:0 0!important}
 </style>
 <script id="skm-waves-js">(function(){
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+if((window.skmMotion||matchMedia)('(prefers-reduced-motion:reduce)').matches)return;
 var d=document,root=d.documentElement;root.classList.add('skm-wv');
 var VS=`#version 300 es
 precision highp float;uniform vec2 R;uniform vec4 P,Q;uniform float N,S,W,K,C,H;uniform int B;out float v,u,t;
@@ -199,12 +237,12 @@ g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(bg,0,0);g.g
 [[0,46,.30],[1,36,.21]].forEach(function(r){var n=Math.round(r[1]/sk),A=0===r[0],a0=1.95+.35*S(q[1]),a1=1.6+.4*S(q[3]),z0=.9*S(p[2]),z1=.9*S(p[3]);g.globalAlpha=Math.min(1,r[2]*gain*Math.sqrt(sk));
 var m=Math.ceil(w/14),X=[],c0=[],am=[],ph=[];for(var i=0;m>=i;i++){var x=.5+(i/m*1.02-.51)*K;X[i]=x;if(A){c0[i]=C+.05*S(3.1*x+p[0])+.022*S(6.7*x-p[1]);am[i]=.075+.085*x+.022*S(2.3*x+q[0]);ph[i]=5.6*x+3.75+z0}else{c0[i]=C+.035+.058*S(2.7*x+1.1-p[1])+.02*S(7.9*x+p[0]);am[i]=.045+.115*x+.02*S(3.1*x-q[2]);ph[i]=4.7*x+2.2-z1}}
 for(var k=0;n>k;k++){var t=k/(n-1);g.beginPath();for(i=0;m>=i;i++){var y=c0[i]+am[i]*S(ph[i]+t*(A?a0:a1))+(A?.034*S(10.4*X[i]+p[3]+t*2.7):.026*S(9.1*X[i]-p[2]+t*2.3));y=y*H+(h-H)*C;if(i)g.lineTo(i/m*w*1.02-w*.01,y);else g.moveTo(-w*.01,y)}g.stroke()}})}
-function loop(t){raf=0;if(!on||d.hidden)return;if(t-last>=(sk>1?48:31)){last=t;var a=performance.now();draw();cost+=performance.now()-a;cnt++;if(cnt===20){if(cost/20>18)sk=2;if(cost/20>60)return;cnt=0;cost=0}}ask()}
+function loop(t){raf=0;if(!on||d.hidden||root.classList.contains('skm-simple'))return;if(t-last>=(sk>1?48:31)){last=t;var a=performance.now();draw();cost+=performance.now()-a;cnt++;if(cnt===20){if(cost/20>18)sk=2;if(cost/20>60)return;cnt=0;cost=0}}ask()}
 function ask(){if(!raf)raf=requestAnimationFrame(loop)}
 box.insertBefore(c,box.firstChild);size();draw();
 if(window.ResizeObserver)new ResizeObserver(function(){if(w===box.clientWidth){if(h===box.clientHeight)return}size();draw()}).observe(box);
 if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;if(on)ask()}).observe(box);
-d.addEventListener('visibilitychange',function(){if(!d.hidden)ask()});ask()}
+d.addEventListener('visibilitychange',function(){if(!d.hidden)ask()});d.addEventListener('skm-simple',ask);ask()}
 function start(box){
 var c=d.createElement('canvas');c.className='skm-waves';c.setAttribute('aria-hidden','true');
 var g=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g){flat(box,c);return}
@@ -223,16 +261,17 @@ var seg=q===1?220:140;g.uniform1f(U.S,seg);g.uniform1f(U.K,Math.min(1.15,Math.ma
 [[0,64,.20],[1,52,.135]].forEach(function(r){var n=q===1?r[1]:Math.round(r[1]*.7),k=gain*r[1]/n;g.uniform1i(U.B,r[0]);g.uniform1f(U.N,n);
 g.uniform1f(U.G,1);g.uniform1f(U.W,9);g.uniform1f(U.A,.011*k);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,(seg+1)*2,n);
 g.uniform1f(U.G,0);g.uniform1f(U.W,1.25);g.uniform1f(U.A,r[2]*k);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,(seg+1)*2,n)})}
-function loop(t){raf=0;if(!on||d.hidden||frozen)return;var dt=t-last;if(dt>15){if(120>cnt){if(last){if(400>dt){cnt++;slow+=dt;if(cnt%30===0){if(slow/30>45){if(q===1){q=.6;size()}else frozen=true}slow=0}}}}last=t;draw()}ask()}
+function loop(t){raf=0;if(!on||d.hidden||frozen||root.classList.contains('skm-simple'))return;var dt=t-last;if(dt>15){if(120>cnt){if(last){if(400>dt){cnt++;slow+=dt;if(cnt%30===0){if(slow/30>45){if(q===1){q=.6;size()}else frozen=true}slow=0}}}}last=t;draw()}ask()}
 function ask(){if(!raf)raf=requestAnimationFrame(loop)}
 box.insertBefore(c,box.firstChild);size();draw();c.classList.add('skm-live');
 if(window.ResizeObserver)new ResizeObserver(function(){if(w===box.clientWidth){if(h===box.clientHeight)return}size();draw()}).observe(box);
 if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;last=0;if(on)ask()}).observe(box);
-d.addEventListener('visibilitychange',function(){last=0;if(!d.hidden)ask()});
+d.addEventListener('visibilitychange',function(){last=0;if(!d.hidden)ask()});d.addEventListener('skm-simple',function(){last=0;ask()});
 c.addEventListener('webglcontextlost',function(e){e.preventDefault();frozen=true;c.remove();root.classList.remove('skm-wv')});ask();
 }
 var done=false,ob=null;
-function go(){if(done)return;var b=d.querySelector('.wp-block-kubio-hero__outer>.background-wrapper');if(!b)return;done=true;if(ob)ob.disconnect();
+d.addEventListener('skm-simple',function(){go()});
+function go(){if(done)return;if(root.classList.contains('skm-simple'))return;var b=d.querySelector('.wp-block-kubio-hero__outer>.background-wrapper');if(!b)return;done=true;root.classList.add('skm-wv');if(ob)ob.disconnect();
 var late=false;try{late=performance.getEntriesByType('paint').length>0}catch(e){}
 start(b);var c=b.querySelector('.skm-waves');if(!c){root.classList.remove('skm-wv');return}
 if(late){if(c.animate)c.animate([{opacity:0},{opacity:1}],{duration:500,easing:'ease'})}}
