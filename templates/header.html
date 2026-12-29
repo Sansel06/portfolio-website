@@ -58,12 +58,12 @@ body.page-id-91 h1 .skm-mark{position:absolute;left:50%;top:0;width:250px;height
 body .wp-block-kubio-section__outer:not(#footer){padding-top:clamp(28px,4vw,44px)!important;padding-bottom:clamp(40px,5vw,60px)!important}
 body:not(.home) .wp-site-blocks .wp-block-kubio-hero__outer{padding-bottom:44px!important}
 /* buttons */
-body :is(a.wp-block-button__link,a.wp-block-kubio-button__link,input.wpcf7-submit){font-family:Manrope,Helvetica,Arial,sans-serif!important;font-size:15px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;padding:14px 28px!important;border-radius:999px!important;transition:background-color .25s ease,color .25s ease,border-color .25s ease!important}
+body :is(a.wp-block-button__link,a.wp-block-kubio-button__link,a.wp-block-kubio-home-button__link,input.wpcf7-submit){font-family:Manrope,Helvetica,Arial,sans-serif!important;font-size:15px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;padding:14px 28px!important;border-radius:999px!important;transition:background-color .25s ease,color .25s ease,border-color .25s ease!important}
 body #hero a.wp-block-kubio-button__link{border:2px solid #f4f1ea!important;text-decoration:none!important}
 body #hero a.wp-block-kubio-button__link *{text-decoration:none!important}
-body :is(a.wp-block-button__link,input.wpcf7-submit):is(:hover,:focus-visible){background-color:#a0522d!important;color:#fff!important}
-html.skm-dark body :is(a.wp-block-button__link,input.wpcf7-submit):is(:hover,:focus-visible),body #hero a.wp-block-kubio-button__link:is(:hover,:focus-visible){background-color:#e8965f!important;border-color:#e8965f!important;color:#14161a!important}
-body :is(a.wp-block-button__link,a.wp-block-kubio-button__link,input.wpcf7-submit):focus-visible{outline:3px solid #2f80d8!important;outline-offset:3px!important}
+body :is(a.wp-block-button__link,a.wp-block-kubio-home-button__link,input.wpcf7-submit):is(:hover,:focus-visible){background-color:#a0522d!important;color:#fff!important}
+html.skm-dark body :is(a.wp-block-button__link,a.wp-block-kubio-home-button__link,input.wpcf7-submit):is(:hover,:focus-visible),body #hero a.wp-block-kubio-button__link:is(:hover,:focus-visible){background-color:#e8965f!important;border-color:#e8965f!important;color:#14161a!important}
+body :is(a.wp-block-button__link,a.wp-block-kubio-button__link,a.wp-block-kubio-home-button__link,input.wpcf7-submit):focus-visible{outline:3px solid #2f80d8!important;outline-offset:3px!important}
 /* cards */
 #skm-grid>.wp-block-column,body.home .wp-block-column:has(h3 a){--edge:#2f80d8;position:relative;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;padding:0 20px 20px;background-color:#fff;border:1px solid #d9dadd;border-radius:16px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .9s ease}
 #skm-grid>.wp-block-column:nth-child(even),body.home .wp-block-column:has(h3 a):nth-child(even){--edge:#e0641c}
@@ -82,6 +82,8 @@ html.skm-dark #skm-grid>.wp-block-column,html.skm-dark body.home .wp-block-colum
 html.skm-dark #skm-grid>.wp-block-column>.wp-block-image{border-bottom-color:#343a43}
 #skm-grid>.wp-block-column:is(:hover,:focus-within),body.home .wp-block-column:has(h3 a):is(:hover,:focus-within),html.skm-dark #skm-grid>.wp-block-column:is(:hover,:focus-within),html.skm-dark body.home .wp-block-column:has(h3 a):is(:hover,:focus-within){transform:translateY(-5px);border-color:var(--edge);box-shadow:0 0 0 1px var(--edge),0 14px 28px rgba(0,0,0,.18)}
 @media(prefers-reduced-motion:reduce){#skm-grid>.wp-block-column,body.home .wp-block-column:has(h3 a){transition:none!important;transform:none!important}}
+body a.wp-block-kubio-home-button__link{background-color:#32373c!important;border:0!important;color:#fff!important}
+html.skm-dark body a.wp-block-kubio-home-button__link{background-color:#f4f1ea!important;color:#14161a!important}
 </style>
 <!-- /wp:html -->
 
