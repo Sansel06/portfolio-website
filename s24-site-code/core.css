@@ -389,3 +389,9 @@ html:not(.skm-dark) body #hero a.wp-block-kubio-button__link.wp-block-kubio-butt
 html.skm-ready :is(.wp-block-kubio-hero__outer :is(h1,p),.wp-block-kubio-logo__text,.wp-block-kubio-navigation-section__nav ul.menu>li>a){transition:color .9s ease}
 
 html.skm-dark body.error404 .wp-block-kubio-heading__text{color:#f4f1ea!important}
+
+/* skm-logo-intro */
+html.skm-cy h1.wp-block-kubio-page-title::before,html.skm-cy h1.wp-block-kubio-page-title::after{visibility:hidden}
+html.skm-cy body{overflow-x:clip}
+.skm-cyl{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none}
+.skm-cyl svg{display:block;width:100%;height:auto;overflow:visible}
