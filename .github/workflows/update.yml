@@ -1,0 +1,20 @@
+name: Update from live site
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/update.yml"]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in core.css core.js inner.css inner.js; do
+            curl -fsSL -A "Mozilla/5.0" -o "s24-site-code/$f" "https://sansel06.com/wp-content/plugins/s24-site-code/$f?t=$(date +%s)"
+          done
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git diff --quiet || git commit -am "Update site code from sansel06.com"
+          git push
