@@ -42,6 +42,90 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else ini
 <!-- /wp:html -->
 
 <!-- wp:html -->
+<style id="skm-tools-css">
+.skm-nav.skm-nav{gap:6px}
+@media(min-width:1024px){.wp-block-kubio-dropdown-menu:not(.skm-nav){padding-right:144px!important}}
+html.skm-t1 .entry-content{zoom:1.1}html.skm-t2 .entry-content{zoom:1.2}
+button.skm-aa.skm-aa.skm-aa{appearance:none;box-sizing:border-box;cursor:pointer;width:42px!important;height:42px!important;min-width:0;padding:0!important;margin:0;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:50%!important;display:inline-flex;align-items:baseline;justify-content:center;color:#f4f1ea!important;flex:none;font:600 13px/42px Plus Jakarta Sans,Arial,sans-serif!important}
+.skm-aa b{font-size:20px;font-weight:600}
+button.skm-aa.skm-aa.skm-aa:hover{background:rgba(255,255,255,.15)!important}
+button.skm-aa.skm-aa.skm-aa:focus-visible{outline:2px solid #f4f1ea;outline-offset:2px}
+html:is(.skm-t1,.skm-t2) .skm-aa b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(min-width:1024px){.skm-aa{order:8}}
+@media(max-width:767px){button.skm-aa.skm-aa.skm-aa{display:none}}
+.entry-content :is(h2,h3)[id]{scroll-margin-top:110px}
+html:not(.skm-simple){scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+.skm-toc{margin:0 auto 34px!important}
+.skm-toc strong{display:block;font:600 15px Plus Jakarta Sans,Arial,sans-serif;color:#4a4a4e;margin:0 0 10px}
+.skm-toc ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.skm-toc li{margin:0;list-style:none}
+.skm-toc a{display:block;padding:7px 14px;border-radius:999px;border:1px solid #cfd3d8;background:#fff;color:#32373c;font-size:15px;line-height:1.35;text-decoration:none;transition:border-color .2s,background-color .9s ease,color .9s ease}
+.skm-toc a:hover{border-color:#2f80d8;text-decoration:underline}
+.skm-toc a:focus-visible,.skm-upd button:focus-visible{outline:3px solid #2f80d8;outline-offset:2px}
+html.skm-dark .skm-toc strong{color:#c9c7c1}html.skm-dark .skm-toc a{background:#1c1f25;border-color:#454a52;color:#e9e6df}html.skm-dark .skm-toc a:hover{border-color:#9ad4ff}
+.skm-upd{margin:40px auto 0!important}
+.skm-upd,.skm-upd>.wp-block-group__inner-container{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.skm-upd p,.skm-upd .wp-block-post-date{margin:0!important;font-size:15px!important;color:#5c6068!important}
+html.skm-dark .skm-upd :is(p,.wp-block-post-date){color:#a9abae!important}
+.skm-upd button{margin-left:10px;padding:7px 15px;border:1px solid #9aa0a8;border-radius:999px;background:transparent;color:#32373c;font:600 14px Plus Jakarta Sans,Arial,sans-serif;cursor:pointer}
+html.skm-dark .skm-upd button{color:#f4f1ea;border-color:#59606a}
+dialog.skm-find{width:min(560px,calc(100vw - 32px));max-height:min(620px,calc(100dvh - 48px));margin:min(11vh,90px) auto auto;padding:0;border:1px solid #d9dadd;border-radius:18px;background:#fff;color:#1c1c1e;box-shadow:0 24px 70px #0007;overflow:hidden;font-family:Plus Jakarta Sans,Arial,sans-serif}
+dialog.skm-find[open]{display:flex;flex-direction:column}
+dialog.skm-find::backdrop{background:rgba(10,12,16,.6)}
+.skm-find input{box-sizing:border-box;width:100%;border:0!important;border-bottom:1px solid #d9dadd!important;border-radius:0!important;padding:18px 20px!important;font:500 18px Plus Jakarta Sans,Arial,sans-serif!important;background:transparent!important;color:inherit!important;outline:none;box-shadow:none!important}
+.skm-find ul{list-style:none;margin:0;padding:8px;overflow:auto;flex:1}
+.skm-find li{margin:0;list-style:none}
+.skm-find a{display:block;padding:10px 14px;border-radius:10px;color:inherit;text-decoration:none;font-size:16px;font-weight:600;line-height:1.35}
+.skm-find a small{display:block;font-size:14px;font-weight:400;color:#5c6068}
+.skm-find a:is(:hover,:focus){background:#eaf2fb;outline:none}
+.skm-find a:focus{box-shadow:inset 4px 0 0 #2f80d8}
+.skm-find .no{margin:0;padding:14px 20px;font-size:16px}
+.skm-find .keys{margin:0;padding:11px 20px;border-top:1px solid #d9dadd;font-size:13.5px;line-height:1.7;color:#5c6068}
+.skm-find kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid #b9bec6;border-radius:5px;font:600 12.5px Plus Jakarta Sans,Arial,sans-serif;text-align:center}
+html.skm-dark dialog.skm-find{background:#1c1f25;color:#f4f1ea;border-color:#343a43}html.skm-dark .skm-find input{border-bottom-color:#343a43!important}html.skm-dark .skm-find .keys{border-top-color:#343a43;color:#a9abae}html.skm-dark .skm-find a small{color:#a9abae}html.skm-dark .skm-find a:is(:hover,:focus){background:#23364b}
+@media(hover:none){.skm-find .keys{display:none}}
+@media print{
+.skm-waves,.background-wrapper,.wp-block-kubio-navigation__outer,.wp-block-kubio-footer,.skm-toc,.skm-pn,.skm-upd button,.skm-top,.skm-progress,.skm-ride,#skm-filters,.skm-skillnote,#wpadminbar,.skm-aa,iframe,figure:has(iframe),h1 .skm-mark,.wpcf7{display:none!important}
+html,body{background:#fff!important;margin-top:0!important}
+.entry-content{zoom:1!important}
+.wp-block-kubio-hero__outer{background:none!important}
+.wp-block-kubio-hero__outer,.wp-block-kubio-hero__outer div,.entry-content{padding-top:0!important;padding-bottom:0!important;min-height:0!important;height:auto!important}
+h1.wp-block-kubio-page-title.wp-block-kubio-page-title{padding:0!important;font-size:30pt!important;text-align:left!important}
+h1.wp-block-kubio-page-title.wp-block-kubio-page-title::before,h1.wp-block-kubio-page-title.wp-block-kubio-page-title::after{display:none!important}
+.entry-content,.entry-content *,h1,h1 *{color:#111!important;text-shadow:none!important}
+.entry-content :is(p,li,td,th){font-size:10.5pt!important;line-height:1.45!important}
+.entry-content h2{font-size:19pt!important}.entry-content h3{font-size:14pt!important}
+:is(h1,h2,h3){break-after:avoid}
+:is(figure,img,tr,li,.skm-specs,.skm-card){break-inside:avoid}
+.entry-content img{max-height:3.3in!important;width:auto!important;max-width:100%!important;background:#fff!important}
+.entry-content :is(.skm-specs,.skm-card,.skm-blue,.wp-block-column){background:#fff!important;box-shadow:none!important}
+.skm-upd::after{content:"· sansel06.com";font-size:10.5pt}
+}
+</style>
+<script id="skm-tools-js">(function(){var d=document,r=d.documentElement,k='skm-text',sizes=['Normal','Large','Largest'];
+var A=[['/wagner-machine-company/','Wagner Internship','Swiss lathes, CAD, CAM, manufacturing, quality'],['/big-hero-6-microbots/','Big Hero 6 Microbots','Computer vision, Arduino, Python, gantry'],['/couch-car/','Couch Car','Electric vehicle, FEA, Arduino, sheet metal'],['/uiuc-mechathon/','UIUC Mechathon','36-hour hackathon, robot, John Deere'],['/terratrek/','TerraTrek','Stair-climbing legged robot, linkages, ME 370'],['/automatic-smores-machine/','Automatic S’mores Machine','Automation, servos, Java'],['/ironing-board-pegboard/','Ironing Board Pegboard','3D printing, GD&T, welding, ME 270'],['/ftc-robot-clark/','FTC Robot: Clark','2023–24, state record, CAD, OpenCV'],['/business-beacon/','Business Beacon','Web app, JavaScript, SQL, FBLA'],['/ftc-robot-arlo/','FTC Robot: Arlo','2022–23, linear slides, mecanum drive'],['/participro/','ParticiPro','App, Java, C#, SQL, FBLA'],['/','Home','Front page'],['/projects/','All projects','Every project in one place'],['/about/','About','Experience, education, skills'],['/contact/','Contact','Send me a message']];
+var M={'fusion-360':['Fusion 360','big-hero-6-microbots couch-car uiuc-mechathon automatic-smores-machine'],'fea':['FEA','couch-car ftc-robot-clark ftc-robot-arlo'],'design-for-manufacturing':['Design for manufacturing','ironing-board-pegboard'],'sheet-metal-design':['Sheet metal design','couch-car ftc-robot-clark'],'cam':['CAM','wagner-machine-company'],'cnc':['CNC','couch-car'],'waterjet':['Waterjet','couch-car ftc-robot-clark'],'laser-cutting':['Laser cutting','terratrek'],'3d-printing':['3D printing','couch-car terratrek ironing-board-pegboard ftc-robot-clark ftc-robot-arlo'],'rapid-prototyping':['Rapid prototyping','uiuc-mechathon terratrek ftc-robot-arlo'],'assembly':['Assembly','uiuc-mechathon terratrek ironing-board-pegboard'],'python':['Python','big-hero-6-microbots'],'java':['Java','automatic-smores-machine participro'],'c-sharp':['C#','participro'],'javascript':['JavaScript','business-beacon'],'html-css':['HTML/CSS','business-beacon'],'sql':['SQL','business-beacon participro'],'arduino':['Arduino','big-hero-6-microbots couch-car uiuc-mechathon'],'computer-vision':['Computer vision','big-hero-6-microbots ftc-robot-clark ftc-robot-arlo'],'github':['GitHub','big-hero-6-microbots uiuc-mechathon automatic-smores-machine business-beacon participro']};
+window.skmSkills=M;
+var n=0;try{n=Number(localStorage.getItem(k))||0}catch(e){}if(n>2)n=0;
+var labels=[];function size(){r.classList.toggle('skm-t1',n===1);r.classList.toggle('skm-t2',n===2);labels.forEach(function(b){b.setAttribute('aria-label','Text size: '+sizes[n]);b.title='Text size: '+sizes[n];var s=b.querySelector('span');if(s)s.textContent='Text size: '+sizes[n]})}
+size();function next(){n=(n+1)%3;try{localStorage.setItem(k,String(n))}catch(e){}size()}
+var box,inp,ul,no;function esc(s){return s.toLowerCase().replace(/[’']/g,'')}
+function list(){var q=esc(inp.value).split(/\s+/).filter(Boolean),c=0;ul.textContent='';A.forEach(function(a){var skill='';Object.keys(M).forEach(function(m){if(M[m][1].split(' ').indexOf(a[0].split('/')[1])>-1)skill+=' '+M[m][0]});var t=esc(a[1]+' '+a[2]+skill);if(!q.every(function(w){return t.indexOf(w)>-1}))return;c++;var li=d.createElement('li'),l=d.createElement('a'),s=d.createElement('small');l.href=a[0];l.textContent=a[1];s.textContent=a[2];l.appendChild(s);li.appendChild(l);ul.appendChild(li)});no.hidden=c>0}
+function build(){box=d.createElement('dialog');box.className='skm-find';box.setAttribute('aria-label','Search this site');box.innerHTML='<input type="search" placeholder="Search projects, skills or pages" aria-label="Search projects, skills or pages" autocomplete="off"><ul></ul><p class="no" hidden>No matches. Try a skill, like Arduino.</p><p class="keys">Shortcuts: <kbd>/</kbd> search · <kbd>D</kbd> dark mode · <kbd>S</kbd> simple mode · <kbd>←</kbd> <kbd>→</kbd> previous or next project</p>';d.body.appendChild(box);inp=box.querySelector('input');ul=box.querySelector('ul');no=box.querySelector('.no');inp.addEventListener('input',list);
+box.addEventListener('click',function(e){if(e.target===box)box.close()});
+box.addEventListener('keydown',function(e){var L=Array.prototype.slice.call(ul.querySelectorAll('a')),i=L.indexOf(d.activeElement);if(e.key==='ArrowDown'){e.preventDefault();if(L[i+1])L[i+1].focus()}else if(e.key==='ArrowUp'){e.preventDefault();if(i>0)L[i-1].focus();else inp.focus()}else if(e.key==='Enter'){if(d.activeElement===inp){e.preventDefault();if(L[0])L[0].click()}}})}
+window.skmSearch=function(){if(!window.HTMLDialogElement){location.href='/projects/';return}if(!box)build();if(box.open)return;inp.value='';list();box.showModal();inp.focus()};
+function hit(q){var b=d.querySelector(q);if(b)b.click()}
+d.addEventListener('keydown',function(e){if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;var t=e.target;if(t.closest){if(t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"],video,iframe'))return}if(d.querySelector('dialog[open]'))return;var c=e.key;
+if(c==='/'||c==='?'){e.preventDefault();window.skmSearch()}else if(c==='d'||c==='D')hit('.skm-toggle');else if(c==='s'||c==='S')hit('.skm-simp');else if(c==='ArrowLeft')hit('a.skm-prev');else if(c==='ArrowRight')hit('a.skm-next')});
+d.addEventListener('click',function(e){if(!e.target.closest)return;var b=e.target.closest('.skm-print');if(!b)return;var L=Array.prototype.slice.call(d.querySelectorAll('.entry-content img'));L.forEach(function(i){i.loading='eager'});Promise.race([Promise.all(L.map(function(i){return i.decode().catch(function(){})})),new Promise(function(z){setTimeout(z,4000)})]).then(function(){window.print()})});
+function init(){var s=d.querySelector('.skm-simp');if(s){var b=d.createElement('button');b.type='button';b.className='skm-aa';b.innerHTML='A<b>A</b>';b.addEventListener('click',next);labels.push(b);s.parentElement.insertBefore(b,s)}
+d.querySelectorAll('.wp-block-kubio-copyright__outer').forEach(function(f){var a=d.createElement('button');a.type='button';a.className='skm-simpf';a.innerHTML='<b aria-hidden="true">Aa</b><span></span>';a.addEventListener('click',next);labels.push(a);f.appendChild(a);var q=d.createElement('button');q.type='button';q.className='skm-simpf';q.textContent='Search';q.addEventListener('click',window.skmSearch);f.appendChild(q)});size()}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();</script>
+<!-- /wp:html -->
+
+<!-- wp:html -->
 <style id="skm-dark-mode">html body{background-color:#f4f5f6}
 html:not(.skm-dark) :is(.wp-block-kubio-section__outer[id=footer],.wp-block-kubio-footer .wp-block-kubio-section__outer){background-color:#eaecef!important}
 html.skm-dark{color-scheme:dark}
@@ -70,7 +154,7 @@ html.skm-dark .skm-toggle .skm-rays{opacity:1;transform:none}
 @media(min-width:1024px){.skm-toggle{order:9}}
 @media(prefers-reduced-motion:reduce){.skm-toggle *,.skm-toggle svg,body,.wp-block-heading,.wp-block-paragraph{transition:none!important}}@media(min-width:783px) and (max-width:1300px){#wpadminbar #wp-admin-bar-site-name a.ab-item{max-width:120px;overflow:hidden;text-overflow:ellipsis}}
 </style>
-<script>(function(){var d=document,r=d.documentElement,k='skm-theme';function get(){try{return localStorage.getItem(k)}catch(e){return null}}function save(v){try{localStorage.setItem(k,v)}catch(e){}}if(get()==='dark')r.classList.add('skm-dark');function init(){if(d.querySelector('.skm-toggle'))return;var m=d.querySelector('.wp-block-kubio-menu-offscreen__container');if(!m)return;var b=d.createElement('button');b.type='button';b.className='skm-toggle';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><mask id="skm-mask"><rect x="-4" y="-4" width="32" height="32" fill="white"/><circle class="skm-cut" cx="17" cy="7" r="7.5" fill="black"/></mask><circle class="skm-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#skm-mask)"/><g class="skm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>';function label(){var on=r.classList.contains('skm-dark');b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Switch to light mode':'Switch to dark mode')}b.addEventListener('click',function(){save(r.classList.toggle('skm-dark')?'dark':'light');label()});label();m.parentElement.classList.add('skm-nav');m.parentElement.insertBefore(b,m)}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();</script>
+<script>(function(){var d=document,r=d.documentElement,k='skm-theme';function get(){try{return localStorage.getItem(k)}catch(e){return null}}function save(v){try{localStorage.setItem(k,v)}catch(e){}}var sv=get();if(sv===null){try{if(matchMedia('(prefers-color-scheme:dark)').matches)sv='dark'}catch(e){}}if(sv==='dark')r.classList.add('skm-dark');function init(){if(d.querySelector('.skm-toggle'))return;var m=d.querySelector('.wp-block-kubio-menu-offscreen__container');if(!m)return;var b=d.createElement('button');b.type='button';b.className='skm-toggle';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><mask id="skm-mask"><rect x="-4" y="-4" width="32" height="32" fill="white"/><circle class="skm-cut" cx="17" cy="7" r="7.5" fill="black"/></mask><circle class="skm-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#skm-mask)"/><g class="skm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>';function label(){var on=r.classList.contains('skm-dark');b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Switch to light mode':'Switch to dark mode')}b.addEventListener('click',function(){save(r.classList.toggle('skm-dark')?'dark':'light');label()});label();m.parentElement.classList.add('skm-nav');m.parentElement.insertBefore(b,m)}if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();</script>
 <!-- /wp:html -->
 
 <!-- wp:html -->
