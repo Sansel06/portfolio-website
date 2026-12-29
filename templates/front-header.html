@@ -32,7 +32,7 @@ var B=[];function label(){var s=on();B.forEach(function(b){b.setAttribute('aria-
 function flip(){var s=r.classList.toggle('skm-simple');try{localStorage.setItem(k,s?'on':'off')}catch(e){}label();d.dispatchEvent(new Event('skm-simple'))}
 function make(c,h){var b=d.createElement('button');b.type='button';b.className=c;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="wv" d="M2 8C5 4 9 4 12 8S19 12 22 8M2 16C5 12 9 12 12 16S19 20 22 16"/><path class="st" d="M3 8H21M3 16H21"/></svg>'+h;b.addEventListener('click',flip);B.push(b);return b}
 function init(){if(d.querySelector('.skm-simp'))return;var m=d.querySelector('.wp-block-kubio-menu-offscreen__container');if(m){var b=make('skm-simp','');b.setAttribute('aria-label','Simple mode');m.parentElement.insertBefore(b,m.parentElement.querySelector('.skm-toggle')||m)}
-var f=d.querySelector('.wp-block-kubio-copyright__outer');if(f)f.appendChild(make('skm-simpf','<span></span>'));label()}
+d.querySelectorAll('.wp-block-kubio-copyright__outer').forEach(function(f){f.appendChild(make('skm-simpf','<span></span>'))});label()}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();</script>
 <!-- /wp:html -->
 
@@ -265,7 +265,7 @@ function ask(){if(!raf)raf=requestAnimationFrame(loop)}
 box.insertBefore(c,box.firstChild);size();draw();c.classList.add('skm-live');
 if(window.ResizeObserver)new ResizeObserver(function(){if(w===box.clientWidth){if(h===box.clientHeight)return}size();draw()}).observe(box);
 if(window.IntersectionObserver)new IntersectionObserver(function(e){on=e[e.length-1].isIntersecting;last=0;if(on)ask()}).observe(box);
-d.addEventListener('visibilitychange',function(){last=0;if(!d.hidden)ask()});d.addEventListener('skm-simple',function(){last=0;ask()});
+d.addEventListener('visibilitychange',function(){last=0;if(!d.hidden)ask()});d.addEventListener('skm-simple',function(){last=0;cnt=0;slow=0;if(c.isConnected)frozen=false;ask()});
 c.addEventListener('webglcontextlost',function(e){e.preventDefault();frozen=true;c.remove();root.classList.remove('skm-wv')});ask();
 }
 var done=false,ob=null;
