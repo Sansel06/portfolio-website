@@ -88,6 +88,31 @@ html.skm-dark body a.wp-block-kubio-home-button__link{background-color:#f4f1ea!i
 <!-- /wp:html -->
 
 <!-- wp:html -->
+<style id="skm-motion">
+/* racing stripes */
+.wp-block-post-content hr.wp-block-separator,body.home hr.wp-block-separator{border:0!important;background:none!important;opacity:1!important;overflow:visible!important;position:relative;width:180px!important;max-width:60%!important;height:14px!important;margin:40px auto 28px 0!important}
+hr.wp-block-separator::before,.skm-pn::before{content:"";position:absolute;top:0;left:5px;width:160px;height:5px;background:#2f80d8;box-shadow:14px 8px 0 #e0641c;transform:skewX(-30deg);transition:background-color .9s ease,box-shadow .9s ease}
+html.skm-dark hr.wp-block-separator::before,html.skm-dark .skm-pn::before{background:#9ad4ff;box-shadow:14px 8px 0 #e0641c}
+hr.wp-block-separator::after{content:none!important}
+.skm-pn.skm-pn{position:relative;border-top:0;padding-top:38px}
+/* drifting waves */
+@media(prefers-reduced-motion:no-preference){
+.wp-block-kubio-hero__outer>.background-wrapper::before,.wp-block-kubio-hero__outer>.background-wrapper::after{content:"";position:absolute;inset:-14% -8%;z-index:-12;pointer-events:none;background:url("https://sansel06.com/wp-content/uploads/2026/12/header-wave.jpg") center/cover no-repeat;will-change:transform;animation:skm-drift 17s ease-in-out infinite alternate}
+.wp-block-kubio-hero__outer>.background-wrapper::after{z-index:-11;mix-blend-mode:lighten;opacity:.6;animation:skm-drift2 23s ease-in-out infinite alternate}
+body.home .wp-block-kubio-hero__outer>.background-wrapper::before,body.home .wp-block-kubio-hero__outer>.background-wrapper::after{background-image:url("https://sansel06.com/wp-content/uploads/2026/12/header-wave-home.jpg")}
+@keyframes skm-drift{from{transform:translate3d(-3.5%,-3%,0) scaleY(1)}to{transform:translate3d(3.5%,3%,0) scaleY(1.16)}}
+@keyframes skm-drift2{from{transform:translate3d(4%,3%,0) scaleY(1.14)}to{transform:translate3d(-4%,-4%,0) scaleY(1)}}
+/* logo draws in on Home */
+body.home h1 .skm-mark path{animation:skm-draw 1.7s cubic-bezier(.6,.05,.3,1) .25s backwards}
+body.home h1 .skm-mark .lb{animation-delay:.45s}
+body.home h1 .skm-mark .ln{animation-duration:.8s;animation-delay:1.65s}
+@keyframes skm-draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+}
+@media(prefers-reduced-motion:reduce){hr.wp-block-separator::before,.skm-pn::before{transition:none}}
+</style>
+<!-- /wp:html -->
+
+<!-- wp:html -->
 <style id="skm-extras">
 .skm-zoom{cursor:zoom-in}
 .skm-zoom:focus-visible{outline:3px solid #2f80d8;outline-offset:3px}
