@@ -35,3 +35,18 @@ add_filter( 'render_block_core/html', function ( $html ) {
 	foreach ( $f['js'] as $x ) { $t .= '<script src="' . esc_url( s24_code_url( $x ) ) . '"></' . 'script>' . "\n"; }
 	return str_replace( '<!--s24-code-->', $t, $html );
 }, 20 );
+
+/* fetch the next page as soon as a link is hovered or touched, so it opens faster */
+add_filter( 'wp_speculation_rules_configuration', function () {
+	return array( 'mode' => 'prefetch', 'eagerness' => 'moderate' );
+}, 20 );
+
+/* the font list has its own address per font set, so browsers can keep it for 30 days instead of 10 minutes */
+if ( wp_doing_ajax() && isset( $_GET['action'] ) && 'kubio_get_google_font_css' === $_GET['action'] ) {
+	header_register_callback( function () {
+		if ( 200 === http_response_code() ) {
+			header( 'Cache-Control: public, max-age=2592000' );
+			header_remove( 'Expires' );
+		}
+	} );
+}
