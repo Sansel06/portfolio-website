@@ -222,6 +222,21 @@ html.skm-dark .skm-specs{background:#1c1f25;border-color:#343a43}html.skm-dark .
 @media(max-width:700px){.skm-specs{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:22px 0}.skm-specs strong{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.skm-specs,.skm-specs *,.skm-specs li::before{transition:none}}
 </style>
+<style id="skm-more-css">
+.skm-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px auto 0!important}
+.skm-sum>div{background:#fff;border:1px solid #d9dadd;border-top:4px solid #2f80d8;border-radius:16px;padding:16px 18px 18px;transition:background-color .9s ease,border-color .9s ease}
+.skm-sum>div:nth-child(2){border-top-color:#e0641c}.skm-sum>div:nth-child(3){border-top-color:#10151c}
+.skm-sum dt{font:600 18px Syne,sans-serif;color:#1c1c1e;margin:0 0 6px;transition:color .9s ease}
+.skm-sum dd{margin:0;font-size:15.5px;line-height:1.45;color:#4a4a4e;transition:color .9s ease}
+html.skm-dark .skm-sum>div{background:#1c1f25;border-color:#343a43;border-top-color:#9ad4ff}html.skm-dark .skm-sum>div:nth-child(2){border-top-color:#e0641c}html.skm-dark .skm-sum>div:nth-child(3){border-top-color:#f3efe8}html.skm-dark .skm-sum dt{color:#f4f1ea}html.skm-dark .skm-sum dd{color:#c9c7c1}
+.skm-sum+.skm-specs{margin-top:16px!important}
+@media(max-width:781px){.skm-sum{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media print{.skm-sum{gap:8px}.skm-sum>div{background:#fff!important;break-inside:avoid}.skm-sum dd{font-size:10pt!important}}
+body.home .wp-block-column:has(h3 a)>.wp-block-image{margin:-22px -20px 18px!important;overflow:hidden;border-bottom:1px solid #d9dadd;transition:border-color .9s ease}
+body.home .wp-block-column:has(h3 a)>.wp-block-image img{display:block;width:100%;height:auto;border-radius:0;transition:transform .5s ease}
+html.skm-dark body.home .wp-block-column:has(h3 a)>.wp-block-image{border-bottom-color:#343a43}
+@media(prefers-reduced-motion:no-preference){html:not(.skm-simple) body.home .wp-block-column:has(h3 a):is(:hover,:focus-within)>.wp-block-image img{transform:scale(1.06)}}
+</style>
 <style id="skm-polish">
 /* spacing */
 body .wp-block-kubio-section__outer:not(#footer){padding-top:clamp(28px,4vw,44px)!important;padding-bottom:clamp(40px,5vw,60px)!important}
