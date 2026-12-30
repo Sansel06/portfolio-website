@@ -395,3 +395,11 @@ html.skm-cy h1.wp-block-kubio-page-title::before,html.skm-cy h1.wp-block-kubio-p
 html.skm-cy body{overflow-x:clip}
 .skm-cyl{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none}
 .skm-cyl svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* skm-morph */
+html.skm-mo .wp-block-kubio-navigation__outer{view-transition-name:skm-nav}
+html.skm-mp #hero{view-transition-name:skm-pic}
+::view-transition-group(skm-pic){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.15,1)}
+::view-transition-image-pair(skm-pic){overflow:clip}
+::view-transition-old(skm-pic),::view-transition-new(skm-pic){width:100%;height:100%;object-fit:cover;object-position:50% 40%;overflow:clip;animation-duration:.45s;animation-timing-function:ease}
+::view-transition-group(skm-nav){z-index:2;animation-duration:.25s}
