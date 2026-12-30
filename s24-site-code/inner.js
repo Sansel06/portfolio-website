@@ -63,3 +63,51 @@ d.addEventListener('visibilitychange',function(){if(!d.hidden){tick();if(seen)ne
 d.addEventListener('skm-simple',function(){setTimeout(function(){if(calm()){clearTimeout(auto);clear();host.classList.remove('wait')}else if(vis)draw()},0)});
 addEventListener('beforeprint',function(){host.classList.remove('wait')})}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();}catch(e){console.error(e)}
+
+// skm-explode-js
+/* s'mores dispenser, drawn from the CAD model: comes apart as the page scrolls, and runs on a button */
+try{(function(){var d=document,r=d.documentElement,O=[238,408];
+function calm(){return r.classList.contains('skm-simple')||(window.skmMotion||matchMedia)('(prefers-reduced-motion:reduce)').matches}
+function pr(x,y,z){return [O[0]+x*.87-y*.55,O[1]-x*.36-y*.52-z]}
+function ez(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+var SV=[272,48],AL=Math.hypot(77,24),LL=Math.hypot(84,52);
+function joint(x,z){var a=SV[0]-x,b=SV[1]-z,D=Math.hypot(a,b),k=(LL*LL-AL*AL+D*D)/(2*D),h=Math.sqrt(Math.max(0,LL*LL-k*k));return [x+a*k/D-b*h/D,z+b*k/D+a*h/D]}
+var T=[['Hopper frame','holds the stack upright'],['Ingredients','one hopper for each kind'],['Pusher','slides one piece at a time'],['Body','the piece slides out here'],['Base plate','the slot guides the slider'],['Linkage','turns rotation into a push'],['Servo','swings the arm']],
+AT=[[24,96,152,106],[24,206,166,217],[24,478,74,462],[228,478,246,462],[440,478,474,462],[470,66,494,90],[540,292,558,276]],WH=[.35,.45,.2,.55,.5,.7,.65];
+function scene(t,q,small){var out='',s=function(k){return ez((t-k)/.45)};
+function poly(p,c){out+='<polygon class="'+c+'" points="'+p.map(function(a){return a[0].toFixed(1)+','+a[1].toFixed(1)}).join(' ')+'"/>'}
+function box(x0,x1,y0,y1,z0,z1,c){poly([pr(x0,y0,z1),pr(x1,y0,z1),pr(x1,y1,z1),pr(x0,y1,z1)],c+' f0');poly([pr(x0,y0,z0),pr(x1,y0,z0),pr(x1,y0,z1),pr(x0,y0,z1)],c+' f1');poly([pr(x0,y0,z0),pr(x0,y1,z0),pr(x0,y1,z1),pr(x0,y0,z1)],c+' f2')}
+function line(p,q,w,c){return '<path class="'+c+'" stroke-width="'+w+'" d="M'+p[0].toFixed(1)+','+p[1].toFixed(1)+'L'+q[0].toFixed(1)+','+q[1].toFixed(1)+'"/>'}
+function pin(p){return '<circle class="ink" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3"/>'}
+function bar(a,b,w,c){out+=line(a,b,w+3,'edge')+line(a,b,w,c)+pin(a)+pin(b)}
+var fr=s(.1)*92,fo=s(.2)*46,pu=s(0)*104,pl=s(.3)*66,sv=s(.4),lk=s(.45),m=q*46,sx=sv*46,sz=sv*34;
+box(96,330,0,100,-pl-2,5-pl,'pla');out+=line(pr(122,50,5-pl),pr(214,50,5-pl),9,'edge');box(226+sx,292+sx,28,72,5+sz,62+sz,'ser');
+var fx=111-m,J=joint(fx,20),kz=lk*78,kx=lk*22,j=pr(J[0]+kx,24,J[1]+kz);box(fx-12+kx,fx+12+kx,40,60,6+kz*.55,26+kz*.55,'pus');
+bar(j,pr(SV[0]+kx+lk*8,24,SV[1]+kz),15,'arm');bar(pr(fx+kx,24,20+kz),j,13,'lnk');
+box(0,100,0,100,0,80,'bod');poly([pr(14,14,80),pr(86,14,80),pr(86,86,80),pr(14,86,80)],'hole');poly([pr(0,10,6),pr(0,90,6),pr(0,90,48),pr(0,10,48)],'hole');
+box(-14-pu-m,Math.min(0,44-pu-m),13,87,9,44,'pus');
+var a=80+fr,b=196+fr,F='fra';box(82,100,82,100,a,b,F);[[a,a+13],[b-11,b]].forEach(function(z){box(18,82,86,100,z[0],z[1],F);box(86,100,18,82,z[0],z[1],F)});
+for(var i=0;i<5;i++){var z=84+fo+i*(13+s(.2)*7);box(20,80,20,80,z,z+10,'foo')}
+box(0,18,82,100,a,b,F);box(82,100,0,18,a,b,F);[[a,a+13],[b-11,b]].forEach(function(z){box(0,14,18,82,z[0],z[1],F);box(18,82,0,14,z[0],z[1],F)});box(0,18,0,18,a,b,F);
+var A=[pr(0,100,b-50),pr(20,80,89+fo),pr(-4-pu,13,9),pr(60,0,24),pr(280,0,-pl),pr(J[0]+kx,24,J[1]+kz+8),pr(292+sx,30,8+sz)];
+if(small){A[2]=pr(15-pu,13,26);A[4]=pr(250,30,5-pl);A[5]=[j[0],j[1]-4];A[6]=pr(262+sx,28,34+sz)}
+A.forEach(function(p,i){var o=ez((t-WH[i])/.2);if(!o)return;var x=p[0].toFixed(1),y=p[1].toFixed(1),L=AT[i];out+='<g opacity="'+o.toFixed(2)+'">'+(small?'<circle class="num" cx="'+x+'" cy="'+y+'" r="13"/><text class="no" x="'+x+'" y="'+(p[1]+5.5).toFixed(1)+'">'+(i+1)+'</text>':'<path class="lead" d="M'+x+','+y+'L'+L[2]+','+L[3]+'"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="3"/><text x="'+L[0]+'" y="'+L[1]+'">'+T[i][0]+'</text><text class="s" x="'+L[0]+'" y="'+(L[1]+17)+'">'+T[i][1]+'</text>')+'</g>'});
+return out}
+function init(){var host=d.getElementById('skm-explode');if(!host||host.firstChild)return;
+host.innerHTML='<svg role="img" aria-label="Exploded view of the s’mores dispenser. A servo swings an arm, the linkage turns that into a push, and the pusher slides one piece out of the body under the hopper frame."></svg><ol></ol><button type="button">Run the servo</button>';
+var v=host.children[0],ol=host.children[1],bt=host.children[2],t=0,q=0,small=null,run=0,raf=0,vis=true,last=0;
+T.forEach(function(x){var l=d.createElement('li'),b=d.createElement('strong');b.textContent=x[0];l.append(b,' '+x[1]);ol.appendChild(l)});
+function paint(){v.innerHTML=scene(t,q,small)}
+function goal(){if(calm())return 1;var b=v.getBoundingClientRect(),h=innerHeight;return Math.max(0,Math.min(1,(h*1.02-b.top-b.height/2)/(h*.52)))}
+function tick(){if(!raf)raf=requestAnimationFrame(frame)}
+function frame(n){raf=0;var dt=Math.min(.05,(n-last)/1000);last=n;
+if(run){if(t>.002&&run<2){t=Math.max(0,t-dt*1.6);if(t<.002){t=0;run=2;q=0;frame.at=n}}else{if(run<2){run=2;frame.at=n}var k=(n-frame.at)/3200;if(k<1)q=(1-Math.cos(k*Math.PI*4))/2;else{q=0;run=0;bt.disabled=false}}paint();tick();return}
+var g=goal(),e=g-t;if(Math.abs(e)<.002){if(t!==g){t=g;paint()}return}t+=e*(1-Math.exp(-dt*9));paint();if(vis)tick()}
+function kick(){if(calm()){run=0;q=0;t=1;bt.disabled=false;paint();return}if(vis){last=performance.now();tick()}}
+function lay(){var s=host.clientWidth<600;if(s===small)return;small=s;v.setAttribute('viewBox',s?'72 18 468 432':'0 0 680 510');host.classList.toggle('small',s);paint()}
+bt.addEventListener('click',function(){if(run)return;run=1;bt.disabled=true;last=performance.now();tick()});
+lay();t=calm()?1:0;paint();kick();
+addEventListener('scroll',function(){if(!raf)kick()},{passive:true});addEventListener('resize',function(){lay();kick()});
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[e.length-1].isIntersecting;if(vis)kick()}).observe(host);
+d.addEventListener('skm-simple',function(){setTimeout(kick,0)});addEventListener('beforeprint',function(){run=0;q=0;t=1;paint()})}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();}catch(e){console.error(e)}
