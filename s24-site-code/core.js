@@ -50,10 +50,11 @@ d.querySelectorAll('.wp-block-kubio-copyright__outer').forEach(function(f){f.app
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();}catch(e){console.error(e)}
 
 // skm-first
-/* when the site is opened on Home: each banner pattern builds itself in its own way (skmI() runs from 0 to 1), then the logo draws. Skipped when coming from another page of the site */
+/* when the site is opened on Home: each banner pattern builds itself in its own way (skmI() runs from 0 to 1), then the logo draws. Plays on every refresh, skipped when coming from another page of the site */
 window.skmI=function(){return 1};
 try{(function(){var d=document,r=d.documentElement,nv=performance.getEntriesByType('navigation')[0],f=d.referrer,o=location.origin+'/',MS=3400;
-if(location.pathname!=='/'||(nv&&nv.type==='back_forward')||(f.indexOf(o)===0&&f.indexOf(o+'wp-')!==0))return;
+if(location.pathname!=='/')return;
+if(!nv||nv.type!=='reload'){if((nv&&nv.type==='back_forward')||(f.indexOf(o)===0&&f.indexOf(o+'wp-')!==0))return}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!r.animate)return;
 r.classList.add('skm-in');var t0=0,done=false,ok=false;
 window.skmI=function(){return done?1:t0?Math.max(0,Math.min(.999,(performance.now()-t0)/MS)):0};
