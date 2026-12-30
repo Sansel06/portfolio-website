@@ -45,7 +45,7 @@ html.skm-dark #skm-wire{--bx:#262b33;--bd:#59626f;--tx:#f3efe8;--sb:#b4bac4;--yl
 #skm-wire .whl{fill:none;stroke:var(--ka,#2f80d8);stroke-width:3}
 #skm-wire .act,#skm-wire .lamp{fill:var(--ob)}#skm-wire .lamp{stroke:var(--bd);transition:fill .12s}
 #skm-wire .rod{fill:var(--kb,#e0641c);transition:transform .5s ease}#skm-wire .lit .rod{transform:translateX(5px)}
-#skm-wire .lit .lamp{fill:#ffb020}#skm-wire .b:nth-child(13).lit .lamp{fill:#ff3b3b}#skm-wire .b:nth-child(14).lit .lamp{fill:#ffe48a}
+#skm-wire .lit .lamp{fill:#ffb020}#skm-wire .b:nth-child(13) .lamp{transition:fill .2s,fill-opacity .2s,stroke-width .2s}#skm-wire .b:nth-child(13).dim .lamp{fill:#ff3b3b;fill-opacity:.45}#skm-wire .b:nth-child(13).lit .lamp{fill:#ff2a2a;fill-opacity:1;stroke:#ff2a2a;stroke-opacity:.4;stroke-width:7}#skm-wire .b:nth-child(14).lit .lamp{fill:#ffe48a}
 #skm-wire.wait svg>g{opacity:0}
 #skm-wire .cmd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
 #skm-wire button{appearance:none;font:inherit;font-size:15px;line-height:1.3;padding:8px 15px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);cursor:pointer}
