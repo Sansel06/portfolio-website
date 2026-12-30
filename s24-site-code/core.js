@@ -50,7 +50,7 @@ d.querySelectorAll('.wp-block-kubio-copyright__outer').forEach(function(f){f.app
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();}catch(e){console.error(e)}
 
 // skm-first
-/* when the site is opened on Home: each banner pattern builds itself in its own way (skmI() runs from 0 to 1), then the logo draws. Plays on every refresh, skipped when coming from another page of the site */
+/* when the site is opened on Home: each banner pattern builds itself in its own way (skmI() runs from 0 to 1). The logo starts drawing half a second before the banner is done (its own delay is .25 s). Plays on every refresh, skipped when coming from another page of the site */
 window.skmI=function(){return 1};
 try{(function(){var d=document,r=d.documentElement,nv=performance.getEntriesByType('navigation')[0],f=d.referrer,o=location.origin+'/',MS=2550;
 if(location.pathname!=='/')return;
@@ -59,7 +59,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!r.animate)return;
 r.classList.add('skm-in');var t0=0,done=false,ok=false;
 window.skmI=function(){return done?1:t0?Math.max(0,Math.min(.999,(performance.now()-t0)/MS)):0};
 function end(){if(done)return;done=true;r.classList.remove('skm-in');d.dispatchEvent(new Event('skm-in-end'))}
-function go(){if(t0||done||!ok||d.hidden)return;t0=performance.now();setTimeout(end,MS)}
+function go(){if(t0||done||!ok||d.hidden)return;t0=performance.now();setTimeout(function(){r.classList.remove('skm-in')},MS-750);setTimeout(end,MS)}
 function ready(){ok=true;go()}
 d.addEventListener('skm-simple',end);d.addEventListener('visibilitychange',go);
 if(d.readyState==='complete')ready();else{addEventListener('load',ready);d.addEventListener('DOMContentLoaded',function(){setTimeout(ready,1500)})}})();}catch(e){console.error(e);window.skmI=function(){return 1};document.documentElement.classList.remove('skm-in')}
