@@ -49,6 +49,19 @@ function init(){if(d.querySelector('.skm-simp'))return;var m=d.querySelector('.w
 d.querySelectorAll('.wp-block-kubio-copyright__outer').forEach(function(f){f.appendChild(make('skm-simpf','<span></span>'))});label()}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();}catch(e){console.error(e)}
 
+// skm-first
+/* first launch on Home: the banner sweeps in from left to right, then the logo draws */
+try{(function(){var d=document,r=d.documentElement,seen=null;
+try{seen=sessionStorage.getItem('skm-open');sessionStorage.setItem('skm-open','1')}catch(e){return}
+if(seen||location.pathname!=='/'||d.referrer.indexOf(location.origin+'/')===0)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!r.animate)return;
+r.classList.add('skm-in');var on=false,done=false;
+function end(){if(done)return;done=true;r.classList.remove('skm-in','skm-go')}
+function go(){if(on||done||d.hidden)return;var h=d.getElementById('hero');if(!h)return end();on=true;
+h.addEventListener('animationend',function(e){if(e.target===h)end()});r.classList.add('skm-go');setTimeout(end,3000)}
+d.addEventListener('skm-simple',end);d.addEventListener('visibilitychange',go);
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go()})();}catch(e){console.error(e);document.documentElement.classList.remove('skm-in')}
+
 // skm-tools-js
 try{(function(){var d=document,r=d.documentElement,k='skm-text',sizes=['Normal','Large','Largest'];
 var A=[['/wagner-machine-company/','WMC Lathe Parts Catcher','Swiss lathes, CAD, CAM, manufacturing, Wagner Machine Company internship'],['/big-hero-6-microbots/','Big Hero 6 Microbots','Computer vision, Arduino, Python, gantry'],['/couch-car/','Couch Car','Electric vehicle, FEA, Arduino, sheet metal'],['/uiuc-mechathon/','UIUC Mechathon','36-hour hackathon, robot, John Deere'],['/terratrek/','TerraTrek','Stair-climbing legged robot, linkages, ME 370'],['/automatic-smores-machine/','Automatic S’mores Machine','Automation, servos, Java'],['/ironing-board-pegboard/','Ironing Board Pegboard','3D printing, GD&T, welding, ME 270'],['/ftc-robot-clark/','FTC Robot: Clark','2023–24, state record, CAD, OpenCV'],['/business-beacon/','Business Beacon','Web app, JavaScript, SQL, FBLA'],['/ftc-robot-arlo/','FTC Robot: Arlo','2022–23, linear slides, mecanum drive'],['/participro/','ParticiPro','App, Java, C#, SQL, FBLA'],['/','Home','Front page'],['/projects/','All projects','Every project in one place'],['/about/','About','Experience, education, skills'],['/contact/','Contact','Send me a message']];

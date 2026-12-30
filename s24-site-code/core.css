@@ -393,3 +393,10 @@ html.skm-cy h1.wp-block-kubio-page-title::before,html.skm-cy h1.wp-block-kubio-p
 html.skm-cy body{overflow-x:clip}
 .skm-cyl{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none}
 .skm-cyl svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* skm-first */
+html.skm-in #hero{-webkit-mask:linear-gradient(90deg,#000 43.4%,transparent 56.6%) 100% 0/230% 100% no-repeat;mask:linear-gradient(90deg,#000 43.4%,transparent 56.6%) 100% 0/230% 100% no-repeat}
+html.skm-in.skm-go #hero{animation:skm-sweep 1.4s cubic-bezier(.45,.05,.3,1) both}
+@keyframes skm-sweep{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+html.skm-in body.home h1 .skm-mark path{animation-play-state:paused!important}
+@media print{html.skm-in #hero{-webkit-mask:none;mask:none}}
