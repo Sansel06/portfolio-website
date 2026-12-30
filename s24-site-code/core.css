@@ -352,10 +352,10 @@ html.skm-dark .skm-set button:hover{background:rgba(255,255,255,.1)}html.skm-dar
 .skm-set .s{margin:0 0 16px}.skm-set .s:last-child{margin-bottom:0}.skm-set .s h3{margin:0 0 8px!important}.skm-set .s .thm{margin:0}
 .skm-set .pats button:nth-child(n) canvas{height:var(--th)}
 .skm-set .sw{height:calc(var(--th) + 10px)}.skm-set .sw canvas{height:calc(var(--th) - 12px)}.skm-set .sw svg{top:calc(var(--th)*.27)}
-.skm-set.wide{width:648px;grid-template-columns:1fr 1fr;gap:14px 24px}.skm-set.wide:not([hidden]){display:grid}.skm-set.wide .s{margin:0;min-width:0}
+.skm-set{overscroll-behavior:contain}.skm-set.wide{width:min(780px,calc(100vw - 24px));padding:18px 20px;grid-template-columns:1fr 1fr;gap:16px 28px}.skm-set.wide:not([hidden]){display:grid}.skm-set.wide .s{margin:0;min-width:0}
 .skm-set.tight{padding:12px 14px}.skm-set.tight .s{margin-bottom:9px}.skm-set.tight .s:last-child{margin-bottom:0}.skm-set.tight .s h3{margin-bottom:4px!important;font-size:15px!important}.skm-set.tight :is(.pats,.cols){gap:3px 6px}.skm-set.tight :is(.pats,.cols) button:nth-child(n){padding:2px 2px 3px}.skm-set.tight .pats button:nth-child(n) canvas,.skm-set.tight .sw{margin-bottom:2px}
 .skm-set.tight .s:has(>.seg),.skm-set.tight .thm{display:flex;align-items:center;gap:10px}.skm-set.tight .s:has(>.seg) h3,.skm-set.tight .thm h3{margin:0!important;flex:0 0 84px}.skm-set.tight .seg{flex:1;padding:3px;gap:2px}.skm-set.tight .seg button{min-height:32px;padding:4px 7px;font-size:13.5px;white-space:nowrap}
-.skm-set.tight.wide{gap:10px 20px}.skm-set.tight.wide .s{margin:0}
+.skm-set.tight.wide{padding:12px 16px;gap:10px 22px}.skm-set.tight.wide .s{margin:0}
 .skm-set.mini :is(.pats,.cols){grid-template-columns:repeat(6,1fr);gap:3px}.skm-set.mini :is(.pats,.cols) button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skm-set.mini :is(.pats,.cols) button{position:relative}.skm-set.mini .sw svg{width:34px;left:5px}
 @media(min-width:481px){.skm-set .s-t{display:none}}
 @media(max-width:350px){.skm-set.tight .s:has(>.seg) h3,.skm-set.tight .thm h3{flex-basis:68px;font-size:13px!important}.skm-set.tight .seg button{padding:4px 5px;font-size:13px}}
