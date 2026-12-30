@@ -1,17 +1,3 @@
-// skm-morph
-/* a project card's picture grows into the banner of its page, and shrinks back on the way out */
-try{(function(){var d=document,r=d.documentElement,K='skm-morph';
-function P(u){try{return new URL(u).pathname.replace(/\/?$/,'/')}catch(e){return ''}}
-function isList(p){return p==='/'||p==='/projects/'}
-function card(p){var m=null;d.querySelectorAll('.wp-block-column h3 a').forEach(function(a){if(m||P(a.href)!==p)return;var i=a.closest('.wp-block-column').querySelector('.wp-block-image img');if(!i)return;var b=i.getBoundingClientRect();if(b.width>0&&b.bottom>80&&innerHeight-20>b.top)m=i});return m}
-var pic=null;function off(){r.classList.remove('skm-mo','skm-mp');if(pic)pic.style.viewTransitionName='';pic=null}
-function on(i,t){off();r.classList.add('skm-mo');if(i){pic=i;i.style.viewTransitionName='skm-pic'}else r.classList.add('skm-mp');t.finished.then(off,off)}
-function put(v){try{sessionStorage.setItem(K,v)}catch(e){}}function take(){var v='';try{v=sessionStorage.getItem(K)||'';sessionStorage.removeItem(K)}catch(e){}return v}
-addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation)return;var to=P(e.activation.entry.url),me=P(location.href);if(isList(me)){var i=card(to);if(i){on(i,e.viewTransition);put(to)}}else if(isList(to)){var h=d.getElementById('hero');if(h&&h.getBoundingClientRect().bottom>80){on(null,e.viewTransition);put(me)}}});
-addEventListener('pagereveal',function(e){var k=take();if(!k||!e.viewTransition)return;var me=P(location.href);if(k===me)on(null,e.viewTransition);else if(isList(me)){var i=card(k);if(i)on(i,e.viewTransition)}});
-addEventListener('pageshow',function(e){if(e.persisted&&!pic)off()});
-})();}catch(e){console.error(e)}
-
 // KEY='skm-color'
 try{(function(){var d=document,r=d.documentElement,KEY='skm-color',ci=0;
 function h(s){return [1,3,5].map(function(i){return parseInt(s.substr(i,2),16)})}function mx(a,b,k){return a.map(function(v,i){return Math.round(v+(b[i]-v)*k)})}function X(a){return '#'+a.map(function(v){return v.toString(16).padStart(2,'0')}).join('')}

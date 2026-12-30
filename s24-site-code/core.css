@@ -188,7 +188,6 @@ html.skm-dark .skm-sum>div{background:var(--kd,#1c1f25);border-color:var(--ke,#3
 body.home .wp-block-column:has(h3 a)>.wp-block-image{margin:-22px -20px 18px!important;overflow:hidden;border-bottom:1px solid var(--kj,#d9dadd);transition:border-color .9s ease}
 body.home .wp-block-column:has(h3 a)>.wp-block-image img{display:block;width:100%;height:auto;border-radius:0;transition:transform .5s ease}
 html.skm-dark body.home .wp-block-column:has(h3 a)>.wp-block-image{border-bottom-color:var(--ke,#343a43)}
-@media(prefers-reduced-motion:no-preference){html:not(.skm-simple) body.home .wp-block-column:has(h3 a):is(:hover,:focus-within)>.wp-block-image img{transform:scale(1.06)}}
 .skm-tl.skm-tl{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;list-style:none;margin:18px auto 34px!important;padding:44px 0 0!important}
 .skm-tl::before{content:"";position:absolute;left:2px;right:2px;top:8px;height:4px;border-radius:2px;background:var(--ka,#2f80d8);box-shadow:0 8px 0 var(--kb,#e0641c);transition:background-color .9s ease}
 .skm-tl li{position:relative;margin:0;list-style:none}
@@ -231,7 +230,7 @@ body.home .wp-block-column:has(h3 a)>p:last-child{margin-bottom:0!important}
 #skm-grid h3 a:focus-visible::after,body.home .wp-block-column h3 a:focus-visible::after{outline:3px solid var(--edge);outline-offset:-3px}
 html.skm-dark #skm-grid>.wp-block-column,html.skm-dark body.home .wp-block-column:has(h3 a){background-color:var(--kd,#1c1f25);border-color:var(--ke,#343a43)}
 html.skm-dark #skm-grid>.wp-block-column>.wp-block-image{border-bottom-color:var(--ke,#343a43)}
-#skm-grid>.wp-block-column:is(:hover,:focus-within),body.home .wp-block-column:has(h3 a):is(:hover,:focus-within),html.skm-dark #skm-grid>.wp-block-column:is(:hover,:focus-within),html.skm-dark body.home .wp-block-column:has(h3 a):is(:hover,:focus-within){transform:translateY(-5px);border-color:var(--edge);box-shadow:0 0 0 1px var(--edge),0 14px 28px rgba(0,0,0,.18)}
+#skm-grid>.wp-block-column:is(:hover,:focus-within),body.home .wp-block-column:has(h3 a):is(:hover,:focus-within),html.skm-dark #skm-grid>.wp-block-column:is(:hover,:focus-within),html.skm-dark body.home .wp-block-column:has(h3 a):is(:hover,:focus-within){transform:translateY(-4px) scale(1.025);border-color:var(--edge);box-shadow:0 0 0 1px var(--edge),0 14px 28px rgba(0,0,0,.18)}
 @media(prefers-reduced-motion:reduce){#skm-grid>.wp-block-column,body.home .wp-block-column:has(h3 a){transition:none!important;transform:none!important}}
 body a.wp-block-kubio-home-button__link{background-color:var(--kn,#32373c)!important;border:0!important;color:#fff!important}
 html.skm-dark body a.wp-block-kubio-home-button__link{background-color:var(--ko,#f4f1ea)!important;color:var(--kq,#14161a)!important}
@@ -278,7 +277,6 @@ html.skm-dark button.skm-top.skm-top.skm-top:hover{background:var(--km,#e8965f)!
 html.skm-dark .skm-ride{--n:#f3efe8;--h:var(--kq,#14161a)}
 .skm-ride svg{display:block;width:100%;height:auto;overflow:visible}
 @media(prefers-reduced-motion:no-preference){
-#skm-grid>.wp-block-column:is(:hover,:focus-within)>.wp-block-image img{transform:scale(1.06)}
 .skm-ride{animation:skm-drive 3.6s linear both}
 .skm-ride .body{animation:skm-bump .32s ease-in-out infinite alternate}
 .skm-ride .wheel{animation:skm-roll .5s linear infinite;transform-box:fill-box;transform-origin:center}
@@ -395,11 +393,3 @@ html.skm-cy h1.wp-block-kubio-page-title::before,html.skm-cy h1.wp-block-kubio-p
 html.skm-cy body{overflow-x:clip}
 .skm-cyl{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none}
 .skm-cyl svg{display:block;width:100%;height:auto;overflow:visible}
-
-/* skm-morph */
-html.skm-mo .wp-block-kubio-navigation__outer{view-transition-name:skm-nav}
-html.skm-mp #hero{view-transition-name:skm-pic}
-::view-transition-group(skm-pic){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.15,1)}
-::view-transition-image-pair(skm-pic){overflow:clip}
-::view-transition-old(skm-pic),::view-transition-new(skm-pic){width:100%;height:100%;object-fit:cover;object-position:50% 40%;overflow:clip;animation-duration:.45s;animation-timing-function:ease}
-::view-transition-group(skm-nav){z-index:2;animation-duration:.25s}
