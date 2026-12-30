@@ -50,17 +50,17 @@ d.querySelectorAll('.wp-block-kubio-copyright__outer').forEach(function(f){f.app
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init()})();}catch(e){console.error(e)}
 
 // skm-first
-/* first launch on Home: the banner sweeps in from left to right, then the logo draws */
-try{(function(){var d=document,r=d.documentElement,seen=null;
-try{seen=sessionStorage.getItem('skm-open');sessionStorage.setItem('skm-open','1')}catch(e){return}
-if(seen||location.pathname!=='/'||d.referrer.indexOf(location.origin+'/')===0)return;
+/* when the site is opened on Home: the banner sweeps in from left to right, then the logo draws. Skipped when coming from another page of the site */
+try{(function(){var d=document,r=d.documentElement,nv=performance.getEntriesByType('navigation')[0],f=d.referrer,o=location.origin+'/';
+if(location.pathname!=='/'||(nv&&nv.type==='back_forward')||(f.indexOf(o)===0&&f.indexOf(o+'wp-')!==0))return;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!r.animate)return;
-r.classList.add('skm-in');var on=false,done=false;
+r.classList.add('skm-in');var on=false,done=false,ok=false;
 function end(){if(done)return;done=true;r.classList.remove('skm-in','skm-go')}
-function go(){if(on||done||d.hidden)return;var h=d.getElementById('hero');if(!h)return end();on=true;
-h.addEventListener('animationend',function(e){if(e.target===h)end()});r.classList.add('skm-go');setTimeout(end,3000)}
+function go(){if(on||done||!ok||d.hidden)return;var h=d.getElementById('hero');if(!h)return end();on=true;
+h.addEventListener('animationend',function(e){if(e.target===h)end()});requestAnimationFrame(function(){requestAnimationFrame(function(){if(!done)r.classList.add('skm-go')})});setTimeout(end,6000)}
+function ready(){ok=true;go()}
 d.addEventListener('skm-simple',end);d.addEventListener('visibilitychange',go);
-if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go()})();}catch(e){console.error(e);document.documentElement.classList.remove('skm-in')}
+if(d.readyState==='complete')ready();else{addEventListener('load',ready);d.addEventListener('DOMContentLoaded',function(){setTimeout(ready,1500)})}})();}catch(e){console.error(e);document.documentElement.classList.remove('skm-in')}
 
 // skm-tools-js
 try{(function(){var d=document,r=d.documentElement,k='skm-text',sizes=['Normal','Large','Largest'];
