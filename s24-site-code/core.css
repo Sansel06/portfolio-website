@@ -257,8 +257,8 @@ hr.wp-block-separator::after{content:none!important}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 ::view-transition{background:var(--kp,#f4f5f6)}
 html.skm-dark::view-transition{background:var(--kq,#14161a)}
-::view-transition-old(root){animation:skm-out .2s ease-in both;mix-blend-mode:normal}
-::view-transition-new(root){animation:skm-into .4s ease-out .16s both;mix-blend-mode:normal}
+::view-transition-old(root){animation:skm-out .13s ease-in both;mix-blend-mode:normal}
+::view-transition-new(root){animation:skm-into .24s ease-out .11s both;mix-blend-mode:normal}
 html.skm-fo body{opacity:0;transition:opacity .18s ease-in}
 html.skm-fi body{animation:skm-into .4s ease-out backwards}}
 @keyframes skm-out{to{opacity:0}}
