@@ -396,3 +396,4 @@ html.skm-cy body{overflow-x:clip}
 
 /* skm-first */
 html.skm-in body.home h1 .skm-mark path{animation-play-state:paused!important}
+html.skm-hold h1 .skm-mark path{animation-play-state:paused!important}

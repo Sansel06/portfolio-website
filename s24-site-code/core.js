@@ -64,6 +64,20 @@ function ready(){ok=true;go()}
 d.addEventListener('skm-simple',end);d.addEventListener('visibilitychange',go);
 if(d.readyState==='complete')ready();else{addEventListener('load',ready);d.addEventListener('DOMContentLoaded',function(){setTimeout(ready,1500)})}})();}catch(e){console.error(e);window.skmI=function(){return 1};document.documentElement.classList.remove('skm-in')}
 
+// skm-hold
+/* the S24 logo on Home and About starts drawing once the page is on screen, so both show the whole animation at the same speed */
+try{(function(){var d=document,r=d.documentElement,p=location.pathname;
+if(p!=='/'&&p!=='/about/')return;
+if(r.classList.contains('skm-in')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+r.classList.add('skm-hold');var ok=false,vt=null,done=false;
+function end(){if(done)return;done=true;r.classList.remove('skm-hold')}
+function paint(){requestAnimationFrame(function(){requestAnimationFrame(end)})}
+function go(){if(done||!ok||d.hidden)return;if(vt)vt.then(paint,paint);else paint()}
+function ready(){ok=true;go()}
+addEventListener('pagereveal',function(e){if(e.viewTransition)vt=e.viewTransition.finished});
+d.addEventListener('visibilitychange',go);d.addEventListener('skm-simple',end);
+if(d.readyState==='complete')ready();else{addEventListener('load',ready);d.addEventListener('DOMContentLoaded',function(){setTimeout(ready,900)})}})();}catch(e){console.error(e);document.documentElement.classList.remove('skm-hold')}
+
 // skm-tools-js
 try{(function(){var d=document,r=d.documentElement,k='skm-text',sizes=['Normal','Large','Largest'];
 var A=[['/wagner-machine-company/','WMC Lathe Parts Catcher','Swiss lathes, CAD, CAM, manufacturing, Wagner Machine Company internship'],['/big-hero-6-microbots/','Big Hero 6 Microbots','Computer vision, Arduino, Python, gantry'],['/couch-car/','Couch Car','Electric vehicle, FEA, Arduino, sheet metal'],['/uiuc-mechathon/','UIUC Mechathon','36-hour hackathon, robot, John Deere'],['/terratrek/','TerraTrek','Stair-climbing legged robot, linkages, ME 370'],['/automatic-smores-machine/','Automatic S’mores Machine','Automation, servos, Java'],['/ironing-board-pegboard/','Ironing Board Pegboard','3D printing, GD&T, welding, ME 270'],['/ftc-robot-clark/','FTC Robot: Clark','2023–24, state record, CAD, OpenCV'],['/business-beacon/','Business Beacon','Web app, JavaScript, SQL, FBLA'],['/ftc-robot-arlo/','FTC Robot: Arlo','2022–23, linear slides, mecanum drive'],['/participro/','ParticiPro','App, Java, C#, SQL, FBLA'],['/','Home','Front page'],['/projects/','All projects','Every project in one place'],['/about/','About','Experience, education, skills'],['/contact/','Contact','Send me a message']];
