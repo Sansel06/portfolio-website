@@ -255,7 +255,14 @@ hr.wp-block-separator::after{content:none!important}
 
 /* skm-progress-css */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}}
+::view-transition{background:var(--kp,#f4f5f6)}
+html.skm-dark::view-transition{background:var(--kq,#14161a)}
+::view-transition-old(root){animation:skm-out .2s ease-in both;mix-blend-mode:normal}
+::view-transition-new(root){animation:skm-into .4s ease-out .16s both;mix-blend-mode:normal}
+html.skm-fo body{opacity:0;transition:opacity .18s ease-in}
+html.skm-fi body{animation:skm-into .4s ease-out backwards}}
+@keyframes skm-out{to{opacity:0}}
+@keyframes skm-into{from{opacity:0}}
 .skm-progress{position:fixed;top:0;left:0;right:0;height:7px;z-index:100000;overflow:hidden;pointer-events:none}
 body.admin-bar .skm-progress{top:var(--wp-admin--admin-bar--height,32px)}
 .skm-progress i{position:absolute;left:-12px;right:0;height:3px;background:var(--ka,#2f80d8);transform:translateX(-101%);will-change:transform;transition:background-color .9s ease}

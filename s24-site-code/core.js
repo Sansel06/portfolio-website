@@ -62,7 +62,8 @@ function end(){if(done)return;done=true;r.classList.remove('skm-in');d.dispatchE
 function go(){if(t0||done||!ok||d.hidden)return;t0=performance.now();setTimeout(function(){r.classList.remove('skm-in')},MS-750);setTimeout(end,MS)}
 function ready(){ok=true;go()}
 d.addEventListener('skm-simple',end);d.addEventListener('visibilitychange',go);
-if(d.readyState==='complete')ready();else{addEventListener('load',ready);d.addEventListener('DOMContentLoaded',function(){setTimeout(ready,1500)})}})();}catch(e){console.error(e);window.skmI=function(){return 1};document.documentElement.classList.remove('skm-in')}
+function soon(){requestAnimationFrame(function(){requestAnimationFrame(ready)})}
+if(d.readyState!=='loading')soon();else d.addEventListener('DOMContentLoaded',soon);if(d.prerendering)d.addEventListener('DOMContentLoaded',ready)})();}catch(e){console.error(e);window.skmI=function(){return 1};document.documentElement.classList.remove('skm-in')}
 
 // skm-hold
 /* the S24 logo on Home and About starts drawing once the page is on screen, so both show the whole animation at the same speed */
@@ -74,9 +75,25 @@ function end(){if(done)return;done=true;r.classList.remove('skm-hold')}
 function paint(){requestAnimationFrame(function(){requestAnimationFrame(end)})}
 function go(){if(done||!ok||d.hidden)return;if(vt)vt.then(paint,paint);else paint()}
 function ready(){ok=true;go()}
-addEventListener('pagereveal',function(e){if(e.viewTransition)vt=e.viewTransition.finished});
+addEventListener('pagereveal',function(e){if(e.viewTransition)vt=e.viewTransition.ready});
 d.addEventListener('visibilitychange',go);d.addEventListener('skm-simple',end);
-if(d.readyState==='complete')ready();else{addEventListener('load',ready);d.addEventListener('DOMContentLoaded',function(){setTimeout(ready,900)})}})();}catch(e){console.error(e);document.documentElement.classList.remove('skm-hold')}
+function soon(){requestAnimationFrame(function(){requestAnimationFrame(ready)})}
+if(d.readyState!=='loading')soon();else d.addEventListener('DOMContentLoaded',soon);if(d.prerendering)d.addEventListener('DOMContentLoaded',ready)})();}catch(e){console.error(e);document.documentElement.classList.remove('skm-hold')}
+
+// skm-fade
+/* faster page changes: menu pages are fetched ahead, and a page is prepared in full while its link is hovered. Pages fade out and in (see skm-fade in core.css), with a plain fade for browsers without page transitions */
+try{(function(){var d=document,r=d.documentElement,L=HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules'),s=null;
+var no={not:{href_matches:['/wp-*.php','/wp-admin/*','/wp-content/*','/*\\?(.+)']}};
+function rules(){if(!L)return;if(s)s.remove();s=d.createElement('script');s.type='speculationrules';s.textContent=JSON.stringify({prefetch:[{source:'document',where:{and:[{selector_matches:'header a, .wp-block-kubio-navigation a'},{href_matches:'/*'},no]},eagerness:'eager'}],prerender:[{source:'document',where:{and:[{href_matches:'/*'},no,{not:{selector_matches:'[download],[target=_blank]'}}]},eagerness:'moderate'}]});(d.head||r).appendChild(s)}
+function snap(){var o=[];try{for(var i=0;localStorage.length>i;i++){var k=localStorage.key(i);if(k.indexOf('skm-')===0&&k!=='skm-q')o.push(k+'='+localStorage.getItem(k))}}catch(e){}return o.sort().join('|')}
+if(d.prerendering){var was=null;d.addEventListener('DOMContentLoaded',function(){was=snap()});d.addEventListener('prerenderingchange',function(){rules();if(was!==null&&was!==snap())location.replace(location.href)})}
+else addEventListener('load',function(){var last=snap();rules();if(L)d.addEventListener('click',function(){setTimeout(function(){var n=snap();if(n!==last){last=n;rules()}},60)})});
+if('onpagereveal' in window&&window.CSSViewTransitionRule)return;
+function calm(){return matchMedia('(prefers-reduced-motion:reduce)').matches}
+if(d.referrer.indexOf(location.origin+'/')===0&&!calm())r.classList.add('skm-fi');
+addEventListener('pageshow',function(e){if(e.persisted)r.classList.remove('skm-fo')});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.origin!==location.origin||/^\/wp-/.test(a.pathname)||(a.pathname===location.pathname&&a.search===location.search)||calm())return;e.preventDefault();r.classList.remove('skm-fi');r.classList.add('skm-fo');setTimeout(function(){location.href=a.href},180);setTimeout(function(){r.classList.remove('skm-fo')},6000)});
+})();}catch(e){console.error(e)}
 
 // skm-tools-js
 try{(function(){var d=document,r=d.documentElement,k='skm-text',sizes=['Normal','Large','Largest'];
